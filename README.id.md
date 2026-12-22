@@ -8,7 +8,7 @@
     <source media="(prefers-color-scheme: dark) and (min-width: 641px)" srcset="assets/header-night.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-night-mobile.svg">
     <source media="(max-width: 640px)" srcset="assets/header-day-mobile.svg">
-    <img src="assets/header-day.svg" width="100%" alt="Malik Abdul Aziz. SAP consultant by day. Open source for cars, desktops and TVs by night.">
+    <img src="assets/header-day.svg" width="100%" alt="Malik Abdul Aziz. SAP by day. Open source by night.">
   </picture>
 </p>
 
