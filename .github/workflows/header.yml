@@ -1,0 +1,40 @@
+name: Header
+
+# Redraws the README header whenever its text in header.json changes.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - header.json
+      - .github/header/**
+      - .github/workflows/header.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One at a time, so two quick edits can't overwrite each other.
+concurrency:
+  group: header-${{ github.ref }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Draw the header
+        run: node .github/header/build.mjs
+
+      - name: Save it
+        run: |
+          git add assets README.md README.id.md
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the header from header.json"
+          git pull --rebase
+          git push

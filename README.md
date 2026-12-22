@@ -1,15 +1,14 @@
 <!--
-  Keep the wide night header as the first dark source. When a visitor picks the Dark theme on GitHub,
-  its script forces the first dark source on and ignores the width and motion conditions.
+  To change the header text, edit header.json. A GitHub Action then redraws the images and updates
+  the alt text below. Keep the wide night header as the first dark source: when a visitor picks the
+  Dark theme on GitHub, its script turns the first dark source on and ignores the width condition.
 -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark) and (min-width: 641px) and (prefers-reduced-motion: no-preference)" srcset="assets/header-night.webp">
-    <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/header-night-mobile.webp">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-night-still.webp">
-    <source media="(max-width: 640px)" srcset="assets/header-day-mobile.webp">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-day-still.webp">
-    <img src="assets/header-day.webp" width="100%" alt="Malik Abdul Aziz. SAP by day. Open source by night.">
+    <source media="(prefers-color-scheme: dark) and (min-width: 641px)" srcset="assets/header-night.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-night-mobile.svg">
+    <source media="(max-width: 640px)" srcset="assets/header-day-mobile.svg">
+    <img src="assets/header-day.svg" width="100%" alt="Malik Abdul Aziz. SAP by day. Open source by night.">
   </picture>
 </p>
 
